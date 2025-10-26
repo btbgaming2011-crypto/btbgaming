@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GC Digital: Inicio - The Passion G.C. </title>
+    <!-- Carga de Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Three.js (para 3D) - Eliminada, ya no es necesaria --><!-- Configuración de Tailwind para usar la fuente Inter y colores de café (UNIFICADO) --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'coffee-dark': '#4A3728', // Marrón Oscuro
+                        'coffee-light': '#F7F3E8', // Beige/Crema
+                        'coffee-accent': '#E5B980', // Dorado/Caramelo
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <!-- Estilo base para asegurar la fuente Inter y el estilo del canvas --><style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Previene scroll horizontal en móviles */
+        }
+        /* Estilos de canvas 3D eliminados ya que no se usan */
+
+        /* Clase para mejorar la legibilidad del texto en el hero sobre la nueva imagen */
+        .text-shadow-lg {
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+        }
+        /* Animación de apertura para el menú móvil */
+        .slide-in {
+            animation: slideIn 0.3s forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-coffee-light text-coffee-dark">
+
+    <!-- Sección de Cabecera y Navegación --><header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo y Nombre de la Empresa (GC Digital) --><a href="#inicio" class="text-2xl font-extrabold text-coffee-dark tracking-wider rounded-lg p-2 transition duration-300 hover:opacity-80">
+                <span class="font-light text-xl text-gray-500">GC</span> Digital
+            </a>
+            
+            <!-- Nombre de la Marca --><h1 class="text-3xl font-serif font-bold text-coffee-dark hidden md:block">The Passion G.C.</h1>
+
+            <!-- Navegación de Escritorio (ACTUALIZADA) --><nav class="hidden md:flex space-x-6 items-center">
+                <a href="#tienda" class="bg-coffee-accent text-coffee-dark font-bold py-2 px-4 rounded-full shadow-md hover:bg-opacity-80 transition duration-300 transform hover:scale-105">
+                    Tienda
+                </a>
+                <a href="#inicio" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Inicio</a>
+                <a href="#manifiesto" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Manifiesto</a>
+                <a href="#servicios" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Servicios</a>
+                <a href="#publicidad" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Publicidad</a> <!-- NUEVO LINK --><a href="#historia" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Historia</a>
+                <a href="#ubicaciones" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Ubicaciones</a>
+                <a href="#contacto" class="text-coffee-dark hover:text-coffee-accent font-medium transition duration-300">Contacto</a>
+            </nav>
+
+            <!-- Menú móvil (Botón de Hamburguesa) --><div class="md:hidden">
+                <button id="mobileMenuButton" class="text-coffee-dark focus:outline-none p-2 rounded-lg hover:bg-gray-100">
+                    <!-- Icono de Hamburguesa (SVG) --><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Móvil (ACTUALIZADA) --><div id="mobileMenu" class="fixed inset-0 bg-coffee-dark bg-opacity-95 z-40 hidden md:hidden transition duration-300">
+        <div class="h-full w-4/5 ml-auto bg-white shadow-2xl p-6 slide-in">
+            <div class="flex justify-end mb-8">
+                <button id="closeMenuButton" class="text-coffee-dark text-3xl font-bold">
+                    &times; <!-- Icono de Cerrar (X) --></button>
+            </div>
+            <nav class="flex flex-col space-y-4">
+                <a href="#tienda" class="text-coffee-accent text-2xl font-bold py-2 border-b border-coffee-accent/50" onclick="closeMobileMenu()">Tienda</a>
+                <a href="#inicio" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Inicio</a>
+                <a href="#manifiesto" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Manifiesto</a>
+                <a href="#servicios" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Servicios</a>
+                <a href="#publicidad" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Publicidad</a> <!-- NUEVO LINK --><a href="#historia" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Historia</a>
+                <a href="#ubicaciones" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Ubicaciones</a>
+                <a href="#contacto" class="text-coffee-dark hover:text-coffee-accent font-medium text-xl py-2" onclick="closeMobileMenu()">Contacto</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Sección Hero (Inicio) - FONDO CAMBIADO A CAFÉ SÓLIDO --><section id="inicio" class="relative h-[60vh] md:h-[80vh] bg-coffee-dark flex items-center justify-center text-center shadow-inner">
+        <!-- Overlay oscuro (mantenido por si se decide volver a una imagen, o para un efecto sutil) --><div class="absolute inset-0 bg-black opacity-20"></div> 
+        <div class="relative z-10 p-6 md:p-12">
+            <!-- Título principal en blanco con sombra fuerte para máxima legibilidad --><h2 class="text-5xl sm:text-7xl md:text-8xl font-serif font-extrabold text-white leading-tight mb-6 drop-shadow-lg text-shadow-lg">
+                The Passion G.C.
+            </h2>
+            <!-- Subtítulo en color de acento --><p class="text-xl md:text-2xl text-coffee-accent font-light italic mb-8 drop-shadow-lg text-shadow-lg">
+                El Futuro del Café Digital
+            </p>
+            
+            <!-- Botón principal ahora enlaza a la sección interna de la tienda --><a href="#tienda" class="bg-coffee-accent text-coffee-dark hover:bg-opacity-90 font-bold py-3 px-8 rounded-full shadow-xl transition duration-300 transform hover:scale-105">
+                Visita Nuestra Tienda
+            </a>
+        </div>
+    </section>
+    
+    <!-- Sección: Manifiesto Digital --><section id="manifiesto" class="py-16 md:py-32 bg-coffee-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center p-8 rounded-xl shadow-2xl border-4 border-coffee-accent">
+            <!-- Texto del Manifiesto: Aumentado el tamaño a 5XL/6XL para mayor impacto --><p class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-serif text-coffee-light leading-snug tracking-wide">
+                Somos GC Digital, una empresa que con pasión ofrece una experiencia excepcional.
+            </p>
+            <p class="mt-8 text-xl md:text-2xl text-gray-300 leading-relaxed italic border-t-2 border-coffee-accent/50 pt-6">
+                No solo vendemos café, sino que estamos comprometidos con la personalización y la comunicación online. El objetivo: evolucionar como el nuevo consumo de café.
+            </p>
+        </div>
+    </section>
+    <!-- FIN SECCIÓN MANIFIESTO --><!-- Sección: Servicios --><section id="servicios" class="py-16 md:py-24 bg-coffee-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-coffee-dark mb-4">Nuestros Servicios Exclusivos</h2>
+                <p class="text-xl text-gray-500">Más allá del café, una experiencia completa.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- Servicio 1: Suscripciones --><div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-coffee-accent transform hover:scale-[1.02] transition duration-300">
+                    <!-- Icono SVG con color de acento --><svg class="w-12 h-12 text-coffee-accent mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.618C2.392 14.545 2 13.297 2 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Suscripciones Mensuales</h3>
+                    <p class="text-gray-600 mb-4">Recibe una libra de café premium y una taza personalizada con nuestro logo cada mes.</p>
+                    <!-- Precio de la suscripción --><span class="text-3xl font-extrabold text-coffee-accent block mb-4">$12.00 / mes</span>
+                    <a href="#contacto" class="w-full mt-2 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Suscribirse
+                    </a>
+                </div>
+                
+                <!-- Servicio 2: Recompensa de Cafetera (Mejorada la descripción) --><div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-coffee-accent transform hover:scale-[1.02] transition duration-300">
+                    <!-- Icono SVG con color de acento --><svg class="w-12 h-12 text-coffee-accent mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Programa de Recompensas</h3>
+                    <p class="text-gray-600">Al cumplir 4 meses de suscripción y grabar un testimonio en video, recibirás una cafetera de alta gama de regalo.</p>
+                    <a href="#contacto" class="w-full mt-7 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Ver Detalles
+                    </a>
+                </div>
+
+                <!-- Servicio 3: Asesoría a Cafeterías (Consultoría G.C.) --><div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-coffee-accent transform hover:scale-[1.02] transition duration-300">
+                    <!-- Icono SVG con color de acento --><svg class="w-12 h-12 text-coffee-accent mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Consultoría G.C.</h3>
+                    <p class="text-gray-600">Ofrecemos soluciones de digitalización y optimización de cadena de suministro a otros negocios de café.</p>
+                    <a href="#contacto" class="w-full mt-7 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Solicitar Asesoría
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+        
+    <!-- SECCIÓN UNIFICADA Y REESTRUCTURADA: Publicidad (Video + 3D) --><section id="publicidad" class="py-16 md:py-24 bg-coffee-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-coffee-accent mb-6">Publicidad: Videos Promocionales</h2>
+            <p class="text-xl text-gray-300 mb-10">Conoce el viaje del grano y la pasión por el arte latte.</p>
+            
+            <!-- 1. Contenedor de Video Principal (Espacio Grande) - AHORA YOUTUBE --><div class="mb-12">
+                <h3 class="text-2xl font-semibold text-coffee-light mb-4">Video Promocional Principal</h3>
+                <div class="aspect-video w-full rounded-xl overflow-hidden shadow-2xl mx-auto border-4 border-coffee-accent">
+                    <!-- ELEMENTO DE VIDEO YOUTUBE INCORPORADO --><iframe class="w-full h-full" 
+                            src="https://www.youtube.com/embed/wWoiqTe3Ls0" 
+                            title="Video Promocional Principal" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                    </iframe>
+                    <!-- FIN ELEMENTO DE VIDEO YOUTUBE --></div>
+            </div>
+
+            <!-- 2. Contenedores de Videos Secundarios (Dos Espacios a la Par) --><div class="grid md:grid-cols-2 gap-8 pt-8 border-t border-gray-700">
+                <!-- Contenedor del Video de YouTube (Reemplaza la Taza 3D) --><div class="w-full h-auto relative bg-coffee-light rounded-2xl shadow-2xl overflow-hidden">
+                    <h3 class="w-full p-3 text-center text-lg font-semibold bg-white/80 text-coffee-dark rounded-t-2xl z-10 relative">
+                        Video: visual taza
+                    </h3>
+                    <!-- El aspect-video asegura que el iframe mantenga la proporción 16:9 --><div class="aspect-video">
+                        <iframe class="w-full h-full" 
+                                src="https://www.youtube.com/embed/m5A1iLFpLvU" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Contenedor del Video de YouTube (Reemplaza la Libra de Café 3D) --><div class="w-full h-auto relative bg-coffee-light rounded-2xl shadow-2xl overflow-hidden">
+                    <h3 class="w-full p-3 text-center text-lg font-semibold bg-white/80 text-coffee-dark rounded-t-2xl z-10 relative">
+                        Video: visual cafe
+                    </h3>
+                    <!-- El aspect-video asegura que el iframe mantenga la proporción 16:9 --><div class="aspect-video">
+                        <iframe class="w-full h-full" 
+                                src="https://www.youtube.com/embed/LtjBAnnEroY" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Tienda de Productos --><section id="tienda" class="py-16 md:py-24 border-t border-b border-coffee-accent/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-coffee-dark mb-4">Nuestra Tienda Exclusiva</h2>
+                <p class="text-xl text-gray-500">Productos seleccionados por la pasión y la tecnología G.C.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- Producto 1: Caja de Café (12 unidades) --><div class="p-6 bg-white rounded-xl shadow-2xl border-b-4 border-coffee-accent transform hover:scale-[1.03] transition duration-300">
+                    <!-- Placeholder mejorado --><img src="https://placehold.co/400x300/4A3728/F7F3E8?text=12+Paquetes+de+Cafe" alt="Caja de Café" class="w-full h-40 object-cover rounded-lg mb-4"/>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Caja de Café (12 Unidades)</h3>
+                    <p class="text-gray-600 mb-4">12 paquetes individuales de nuestro café de origen, perfectos para probar todos los tuestes.</p>
+                    <span class="text-3xl font-extrabold text-coffee-accent">$50.00</span>
+                    <a href="#contacto" class="w-full mt-4 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Comprar Ahora
+                    </a>
+                </div>
+                
+                <!-- Producto 2: Libra de Café --><div class="p-6 bg-white rounded-xl shadow-2xl border-b-4 border-coffee-accent transform hover:scale-[1.03] transition duration-300">
+                    <!-- Placeholder mejorado --><img src="https://placehold.co/400x300/E5B980/4A3728?text=Bolsa+de+Grano+454g" alt="Libra de Café" class="w-full h-40 object-cover rounded-lg mb-4"/>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Libra de Café Premium (454g)</h3>
+                    <p class="text-gray-600 mb-4">La elección del barista. Grano completo, tueste oscuro. Trazabilidad con Blockchain.</p>
+                    <span class="text-3xl font-extrabold text-coffee-accent">$5.00</span>
+                    <a href="#contacto" class="w-full mt-4 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Comprar Ahora
+                    </a>
+                </div>
+
+                <!-- Producto 3: Taza --><div class="p-6 bg-white rounded-xl shadow-2xl border-b-4 border-coffee-accent transform hover:scale-[1.03] transition duration-300">
+                    <!-- Placeholder mejorado --><img src="https://placehold.co/400x300/F7F3E8/4A3728?text=Taza+con+Logo+GC" alt="Taza de Cerámica" class="w-full h-40 object-cover rounded-lg mb-4"/>
+                    <h3 class="text-2xl font-semibold text-coffee-dark mb-3">Taza Artesanal GC Digital</h3>
+                    <p class="text-gray-600 mb-4">Cerámica de alta calidad con logo grabado. Ideal para mantener tu café caliente.</p>
+                    <span class="text-3xl font-extrabold text-coffee-accent">$14.00</span>
+                    <a href="#contacto" class="w-full mt-4 bg-coffee-dark text-coffee-light font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg inline-block">
+                        Comprar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección: Historia --><section id="historia" class="py-16 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-coffee-dark mb-8">
+                Nuestra Historia: De la Hacienda a lo Digital
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-left items-center">
+                <div class="md:order-1 order-2">
+                    <p class="mt-6 text-gray-700 leading-relaxed">
+                        GC Digital comenzó en 1985 como una pequeña finca familiar dedicada al cultivo artesanal de café de altura. Con la llegada de la cuarta revolución industrial, decidimos que era hora de fusionar nuestra pasión por el grano con la tecnología más avanzada.
+                    </p>
+                    <p class="mt-4 text-gray-700 leading-relaxed">
+                        Hoy, somos pioneros. Usamos **blockchain** para la trazabilidad de cada grano y empleamos **inteligencia artificial** para perfeccionar el tueste. **The Passion G.C.** representa esta evolución, manteniendo la tradición en el corazón de nuestra innovación.
+                    </p>
+                </div>
+                <div class="md:order-2 order-1">
+                    <!-- Imagen representativa de la historia/tradición (Placeholder mejorado) --><img src="https://placehold.co/400x400/4A3728/F7F3E8?text=Tostadora+Antigua" alt="Máquina de Café Antigua" class="rounded-xl shadow-2xl w-full h-auto"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Ubicaciones --><section id="ubicaciones" class="py-16 md:py-24 bg-coffee-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-coffee-dark mb-4">Visita Nuestras Oficinas y Centros de Tueste</h2>
+                <p class="text-xl text-gray-500">Conoce de cerca el proceso de nuestro café en tres puntos clave de Honduras.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ubicación 1: Centro de Cultivo y Tueste Artesanal (Copán) --><div class="p-6 bg-white rounded-xl shadow-xl text-center border-b-4 border-coffee-accent">
+                    <h3 class="text-xl font-semibold text-coffee-dark mb-3">Centro de Cultivo y Tueste Artesanal</h3>
+                    <p class="text-gray-600 mb-2">Florida, Copán, carretera hacia Copán Ruinas.</p>
+                    <p class="text-sm text-gray-500 italic">Aquí **cultivamos, cosechamos y seleccionamos** nuestros mejores granos.</p>
+                    <a href="#" target="_blank" class="text-coffee-accent hover:text-coffee-dark mt-3 inline-block font-medium">Ver en Mapa</a>
+                </div>
+
+                <!-- Ubicación 2: Fábrica y Centro de Procesamiento (San Pedro Sula) --><div class="p-6 bg-white rounded-xl shadow-xl text-center border-b-4 border-coffee-accent">
+                    <h3 class="text-xl font-semibold text-coffee-dark mb-3">Fábrica y Centro de Procesamiento</h3>
+                    <p class="text-gray-600 mb-2">Calle Centro, San Pedro Sula.</p>
+                    <p class="text-sm text-gray-500 italic">Aquí se encuentran nuestras **fábricas e instalaciones principales** de procesamiento.</p>
+                    <a href="#" target="_blank" class="text-coffee-accent hover:text-coffee-dark mt-3 inline-block font-medium">Ver en Mapa</a>
+                </div>
+
+                <!-- Ubicación 3: Oficinas Digitales y Logística (Tegucigalpa) --><div class="p-6 bg-white rounded-xl shadow-xl text-center border-b-4 border-coffee-accent">
+                    <h3 class="text-xl font-semibold text-coffee-dark mb-3">Oficinas Digitales y Logística</h3>
+                    <p class="text-gray-600 mb-2">Tegucigalpa.</p>
+                    <p class="text-sm text-gray-500 italic">Desde aquí gestionamos las **operaciones digitales** y la **logística de envíos**.</p>
+                    <a href="#" target="_blank" class="text-coffee-accent hover:text-coffee-dark mt-3 inline-block font-medium">Ver en Mapa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página (Footer) - Contactos --><footer id="contacto" class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                
+                <!-- Columna 1: Contacto Principal --><div>
+                    <h3 class="text-2xl font-bold text-coffee-accent mb-4">Contactos Directos</h3>
+                    <p class="text-gray-400 mb-2">☎️ **Ventas y Pedidos:** +504 9884 1291</p>
+                    <p class="text-gray-400 mb-2">📧 **Correo General:** btbgaming2011@gmail.com</p>
+                    <p class="text-gray-400">💬 **Asistencia Técnica:** btbgaming2011@gmail.com</p>
+                </div>
+
+                <!-- Columna 2: Horarios y Legal --><div>
+                    <h3 class="text-2xl font-bold text-coffee-accent mb-4">GC Digital S.A. de C.V.</h3>
+                    <p class="text-gray-400 mb-2">Horario de Oficina: Lun - Vie | 8:00 am - 5:00 pm</p>
+                    <p class="text-gray-400 mb-2">Política de Privacidad | Términos de Servicio</p>
+                    <p class="text-gray-400">Desarrollo de Apps y Modelos 3D</p>
+                </div>
+
+                <!-- Columna 3: Redes Sociales --><div>
+                    <h3 class="text-2xl font-bold text-coffee-accent mb-4">Síguenos</h3>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <!-- Iconos de Redes Sociales (simulados) --><a href="#" target="_blank" class="text-gray-400 hover:text-coffee-accent transition duration-300">
+                            <!-- Instagram Icon --><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.8 2c-2.6 0-4.8 2.2-4.8 4.8v10.4c0 2.6 2.2 4.8 4.8 4.8h10.4c2.6 0 4.8-2.2 4.8-4.8V6.8c0-2.6-2.2-4.8-4.8-4.8H7.8zm12.2 4.8c0-.6-.5-1-1-1h-1.6c-.6 0-1 .5-1 1v1.6c0 .6.5 1 1 1h1.6c.6 0 1-.5 1-1V6.8zm-6.2 3.6c-2.9 0-5.3 2.4-5.3 5.3s2.4 5.3 5.3 5.3 5.3-2.4 5.3-5.3-2.4-5.3-5.3-5.3zm0 8.7c-1.9 0-3.4-1.5-3.4-3.4s1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4z"/></svg>
+                        </a>
+
+                        <!-- Icono de YouTube --><a href="https://www.youtube.com/@btb_remix" target="_blank" class="text-gray-400 hover:text-coffee-accent transition duration-300">
+                            <!-- YouTube Icon (Standard path) --><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19.615 3.184c-1.011-.322-2.022-.644-3.033-.966C15.577 2.016 14.39 2 12.001 2c-2.39 0-3.577.016-4.577.218-1.01.322-2.021.644-3.033.966-1.594.509-2.868 1.565-3.69 2.923C.34 7.221 0 8.79 0 12c0 3.21.34 4.779 1.668 6.693.822 1.358 2.096 2.414 3.69 2.923 1.011.322 2.022.644 3.033.966 1.002.202 2.189.218 4.577.218 2.39 0 3.577-.016 4.577-.218 1.011-.322 2.022-.644 3.033-.966 1.594-.509 2.868-1.565 3.69-2.923zM9 16V8l7 4-7 4z"/>
+                            </svg>
+                        </a>
+
+                        <a href="#" target="_blank" class="text-gray-400 hover:text-coffee-accent transition duration-300">
+                            <!-- Facebook Icon --><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 2.5h2.8v3.1h-2.1c-1.2 0-1.4.5-1.4 1.4v1.8h3.5l-.5 3.5h-3V21h-3.9v-9.5H7.7V8.8h2.9V6.5c0-2.8 1.7-4.4 4.1-4.4z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Derechos de Autor --><div class="mt-8 pt-6 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-500">&copy; 2024 **GC Digital**. Todos los derechos reservados.</p>
+                <p class="text-xs text-gray-500 mt-1">Marca: The Passion G.C..</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de lógica 3D y Menu Móvil --><script>
+        // --- 1. Lógica del Menú Móvil ---
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const closeMenuButton = document.getElementById('closeMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Bloquea el scroll del fondo
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = ''; // Habilita el scroll del fondo
+        }
+
+        mobileMenuButton.addEventListener('click', openMobileMenu);
+        closeMenuButton.addEventListener('click', closeMobileMenu);
+        // Las anclas dentro del menú también llaman a closeMobileMenu() en su 'onclick'
+
+        // --- 2. Lógica 3D (THREE.js Pura) ---
+        // Lógica 3D eliminada ya que no hay lienzos (canvas) 3D.
+        
+        // --- 3. Inicialización al cargar la ventana ---
+        window.onload = function () {
+            // No hay nada que inicializar.
+        }
+    </script>
+</body>
+</html>
+ 
